@@ -1,0 +1,38 @@
+/*
+ * Google Docs & Sheets dark theme. Everything applies only under html[data-gdd].
+ *
+ * The UI (menus, toolbar, dialogs, home pages) is turned dark with an invert filter.
+ * The document canvas is recoloured by canvas-hook.js instead, and marked with
+ * data-gdd-c. A filter on any ancestor would invert the canvas a second time, so
+ * the filter goes on every element that does NOT contain a marked canvas, but whose
+ * parent does (or is <body>). The canvas's ancestors get their colours from content.js.
+ *
+ * If Google ever draws in a way the hook cannot see, no canvas gets marked and the
+ * whole page is simply inverted: still dark, only without the code palette.
+ */
+
+html[data-gdd],
+html[data-gdd] body {
+  background-color: #060606 !important;
+}
+
+/* The inverted layer. */
+html[data-gdd] :is(body, body :has(canvas[data-gdd-c])) > :not(:has(canvas[data-gdd-c]), canvas[data-gdd-c], script, style, link) {
+  filter: invert(1) hue-rotate(180deg) !important;
+  scrollbar-color: auto;
+}
+
+/* Undo it for pictures and video, so photos, avatars and thumbnails keep their colours. */
+html[data-gdd] :is(body, body :has(canvas[data-gdd-c])) > :not(:has(canvas[data-gdd-c]), canvas[data-gdd-c]) :is(img, video, picture, [style*="url("]):not(:is(img, video, picture, [style*="url("]) *) {
+  filter: invert(1) hue-rotate(180deg) !important;
+}
+
+/* A picture that is itself a top-level element of the inverted layer: no filter at all. */
+html[data-gdd] :is(body, body :has(canvas[data-gdd-c])) > :is(img, video, picture, [style*="url("]):not(:has(canvas[data-gdd-c])) {
+  filter: none !important;
+}
+
+/* Scrollbars of the canvas's scrolling ancestors, which are not inverted. */
+html[data-gdd] body :has(canvas[data-gdd-c]) {
+  scrollbar-color: #5f6368 #060606;
+}

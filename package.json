@@ -1,0 +1,14 @@
+{
+  "name": "chrome-google-docs-dark-theme-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A dark theme for Google Docs and Google Sheets, with readable code blocks.",
+  "scripts": {
+    "test": "node tests/e2e.cjs",
+    "zip": "zip -r docs-sheets-dark.zip manifest.json background.js content.js canvas-hook.js color.js dark.css icons/*.png LICENSE"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.50.0"
+  },
+  "license": "MIT"
+}
