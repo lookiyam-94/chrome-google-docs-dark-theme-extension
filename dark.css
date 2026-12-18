@@ -1,38 +1,44 @@
 /*
- * Google Docs & Sheets dark theme. Everything applies only under html[data-gdd].
+ * Google Docs & Sheets dark theme, in Notion's dark greys. Applies only under html[data-gdd].
  *
- * The UI (menus, toolbar, dialogs, home pages) is turned dark with an invert filter.
+ * The UI (menus, toolbar, dialogs, home pages) is turned dark with a filter: inverted,
+ * then pulled in so white becomes #191919 and black becomes #d4d4d4.
  * The document canvas is recoloured by canvas-hook.js instead, and marked with
  * data-gdd-c. A filter on any ancestor would invert the canvas a second time, so
  * the filter goes on every element that does NOT contain a marked canvas, but whose
- * parent does (or is <body>). The canvas's ancestors get their colours from content.js.
+ * parent does (or is <body>). The canvas's ancestors become transparent, so the dark
+ * <body> shows through. All of this is CSS, so it follows Docs as it moves and
+ * restyles its canvas tiles.
  *
  * If Google ever draws in a way the hook cannot see, no canvas gets marked and the
- * whole page is simply inverted: still dark, only without the code palette.
+ * whole page is simply filtered: still dark, only without the code palette.
  */
 
 html[data-gdd],
 html[data-gdd] body {
-  background-color: #060606 !important;
+  background-color: #191919 !important;
 }
 
-/* The inverted layer. */
+/* The filtered layer. */
 html[data-gdd] :is(body, body :has(canvas[data-gdd-c])) > :not(:has(canvas[data-gdd-c]), canvas[data-gdd-c], script, style, link) {
-  filter: invert(1) hue-rotate(180deg) !important;
+  filter: invert(1) hue-rotate(180deg) contrast(0.789) brightness(0.929) !important;
   scrollbar-color: auto;
 }
 
-/* Undo it for pictures and video, so photos, avatars and thumbnails keep their colours. */
+/* The exact reverse, for pictures and video, so photos, avatars and thumbnails keep their colours. */
 html[data-gdd] :is(body, body :has(canvas[data-gdd-c])) > :not(:has(canvas[data-gdd-c]), canvas[data-gdd-c]) :is(img, video, picture, [style*="url("]):not(:is(img, video, picture, [style*="url("]) *) {
-  filter: invert(1) hue-rotate(180deg) !important;
+  filter: brightness(1.0764) contrast(1.2674) hue-rotate(180deg) invert(1) !important;
 }
 
-/* A picture that is itself a top-level element of the inverted layer: no filter at all. */
+/* A picture that is itself a top-level element of the filtered layer: no filter at all. */
 html[data-gdd] :is(body, body :has(canvas[data-gdd-c])) > :is(img, video, picture, [style*="url("]):not(:has(canvas[data-gdd-c])) {
   filter: none !important;
 }
 
-/* Scrollbars of the canvas's scrolling ancestors, which are not inverted. */
+/* The canvas's own ancestors: the editor area, the page, the tile holders. */
 html[data-gdd] body :has(canvas[data-gdd-c]) {
-  scrollbar-color: #5f6368 #060606;
+  background-color: transparent !important;
+  background-image: none !important;
+  border-color: #2f2f2f !important;
+  scrollbar-color: #5a5a5a #191919;
 }

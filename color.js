@@ -5,14 +5,14 @@
 (() => {
   if (globalThis.GDD_COLOR) return;
 
-  // ---- theme ----------------------------------------------------------------
-  const PAGE_L = 0.235; // white paper     -> about #1f1f1f
-  const TEXT_L = 0.9;   // black text      -> about #e0e0e0
-  const PANEL = { r: 40, g: 44, b: 52 }; // light grey fills (code blocks, shading) -> #282c34
+  // ---- theme (Notion's dark greys) -----------------------------------------
+  const PAGE = { r: 25, g: 25, b: 25 };    // white paper     -> #191919
+  const TEXT = { r: 212, g: 212, b: 212 }; // black text      -> #d4d4d4
+  const PANEL = { r: 38, g: 38, b: 38 };   // light grey fills (code blocks, shading) -> #262626
 
   // Code (monospace text): source colours are matched to the nearest hue below.
-  const CODE_FG = { r: 220, g: 223, b: 228 };      // plain code text
-  const CODE_COMMENT = { r: 128, g: 134, b: 146 }; // grey text in code, usually comments
+  const CODE_FG = { r: 212, g: 212, b: 212 };      // plain code text
+  const CODE_COMMENT = { r: 127, g: 127, b: 127 }; // grey text in code, usually comments
   const CODE_HUES = [
     { r: 240, g: 113, b: 120 }, // red
     { r: 247, g: 140, b: 108 }, // orange
@@ -64,6 +64,9 @@
   }
 
   // ---- the two mappings -----------------------------------------------------
+  const PAGE_L = rgbToOklch(PAGE).L;
+  const TEXT_L = rgbToOklch(TEXT).L;
+
   // Everything except code.
   function darken(c) {
     const { L, C, h } = rgbToOklch(c);
